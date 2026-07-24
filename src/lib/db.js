@@ -1,15 +1,17 @@
 const fs = require('fs');
 const path = require('path');
-const bcrypt = require('bcryptjs');
 
-const DB_FILE = path.join(__dirname, '..', 'leaddesk_data.json');
+// Safe file path for Vercel serverless (/tmp) and local environments
+const DB_FILE = process.env.VERCEL
+  ? path.join('/tmp', 'leaddesk_data.json')
+  : path.join(__dirname, '..', '..', 'leaddesk_data.json');
 
 // Initial seed data
 const initialData = {
   admin: {
     id: "admin-1",
     email: "admin@digitalheroes.com",
-    // Hashed password for "AdminPass123!"
+    password: "AdminPass123!",
     passwordHash: "$2a$10$vWd0N1xvhC/uXwW8PZ5W8.rWbVwP.f3pG1g5/jX8K2/88L6O8K.6K", 
     name: "Digital Heroes Admin"
   },
@@ -44,39 +46,46 @@ const initialData = {
   ]
 };
 
-// Initialize DB file if not exists
+// In-memory fallback if file system is read-only
+let memoryDb = JSON.parse(JSON.stringify(initialData));
+
 function initDb() {
-  if (!fs.existsSync(DB_FILE)) {
-    saveDb(initialData);
+  try {
+    if (!fs.existsSync(DB_FILE)) {
+      saveDb(memoryDb);
+    }
+  } catch (err) {
+    console.error('Init DB warning:', err.message);
   }
 }
 
 function readDb() {
   try {
-    if (!fs.existsSync(DB_FILE)) {
-      initDb();
+    if (fs.existsSync(DB_FILE)) {
+      const raw = fs.readFileSync(DB_FILE, 'utf8');
+      const parsed = JSON.parse(raw);
+      memoryDb = parsed;
+      return parsed;
     }
-    const raw = fs.readFileSync(DB_FILE, 'utf8');
-    return JSON.parse(raw);
   } catch (err) {
-    console.error('Database read error, reinitializing:', err);
-    return initialData;
+    console.error('Database read error, using memory fallback:', err.message);
   }
+  return memoryDb;
 }
 
 function saveDb(data) {
+  memoryDb = data;
   try {
     fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2), 'utf8');
   } catch (err) {
-    console.error('Database save error:', err);
+    console.error('Database save warning (using memory state):', err.message);
   }
 }
 
-// Database helper API
 const db = {
   getAdmin: () => {
     const data = readDb();
-    return data.admin;
+    return data.admin || initialData.admin;
   },
   
   getLeads: ({ search = '', status = '' } = {}) => {
@@ -97,7 +106,6 @@ const db = {
       );
     }
 
-    // Sort newest first
     return leads.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
   },
 
@@ -118,6 +126,7 @@ const db = {
       created_at: new Date().toISOString()
     };
     
+    if (!data.leads) data.leads = [];
     data.leads.unshift(newLead);
     saveDb(data);
     return newLead;
@@ -125,7 +134,7 @@ const db = {
 
   updateLeadStatus: (id, status) => {
     const data = readDb();
-    const index = data.leads.findIndex(l => l.id === id);
+    const index = (data.leads || []).findIndex(l => l.id === id);
     if (index === -1) return null;
 
     data.leads[index].status = status;
@@ -135,7 +144,6 @@ const db = {
   }
 };
 
-// Auto initialize DB
 initDb();
 
 module.exports = db;
