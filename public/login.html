@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | LeadDesk Mini</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body style="display:flex; flex-direction:column; justify-content:center; align-items:center;">
+
+  <div class="container" style="max-width: 440px; margin: auto;">
+    
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <a href="/" class="brand-logo" style="justify-content: center; margin-bottom: 1rem;">
+        <span>LeadDesk</span>
+        <span class="logo-badge">MINI</span>
+      </a>
+      <h2 style="font-family: var(--font-heading); font-size: 1.6rem;">Admin Sign In</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">Sign in to view and manage incoming leads</p>
+    </div>
+
+    <div class="glass-card" style="padding: 2rem;">
+      <div id="loginError" class="error-msg" style="margin-bottom: 1rem; text-align: center; font-size: 0.9rem;"></div>
+
+      <form id="loginForm">
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label for="email" class="form-label">Admin Email</label>
+          <input type="email" id="email" class="form-input" value="admin@digitalheroes.com" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.75rem;">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" class="form-input" placeholder="••••••••••••" required>
+        </div>
+
+        <button type="submit" id="loginBtn" class="btn-submit">
+          <span>Sign In</span>
+        </button>
+      </form>
+
+      <div style="margin-top: 1.5rem; text-align: center; font-size: 0.82rem; color: var(--text-subtle); background: rgba(255,255,255,0.03); padding: 0.75rem; border-radius: var(--radius-sm);">
+        <strong>Test Credentials:</strong><br>
+        Email: <code>admin@digitalheroes.com</code><br>
+        Password: <code>AdminPass123!</code>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="footer" style="width: 100%;">
+    <div class="footer-content">
+      <div class="mandatory-credit">
+        <span>Built for Digital Heroes Training Task</span> &bull; 
+        <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer">digitalheroesco.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('loginForm');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const errorDiv = document.getElementById('loginError');
+      const loginBtn = document.getElementById('loginBtn');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorDiv.textContent = '';
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!email || !password) {
+          errorDiv.textContent = 'Please enter both email and password.';
+          return;
+        }
+
+        loginBtn.disabled = true;
+        loginBtn.querySelector('span').textContent = 'Authenticating...';
+
+        try {
+          const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+          });
+
+          const data = await res.json();
+
+          if (res.ok && data.success) {
+            localStorage.setItem('leaddesk_token', data.token);
+            window.location.href = '/admin';
+          } else {
+            errorDiv.textContent = data.error || 'Invalid admin credentials.';
+          }
+        } catch (err) {
+          console.error('Login error:', err);
+          errorDiv.textContent = 'Network error. Please try again.';
+        } finally {
+          loginBtn.disabled = false;
+          loginBtn.querySelector('span').textContent = 'Sign In';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

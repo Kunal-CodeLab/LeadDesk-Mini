@@ -1,0 +1,29 @@
+{
+  "name": "leaddesk-mini",
+  "version": "1.0.0",
+  "description": "LeadDesk Mini - Full-Stack Lead Capture & Management Platform for Digital Heroes",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node test.js"
+  },
+  "keywords": [
+    "fullstack",
+    "lead-capture",
+    "digital-heroes",
+    "express",
+    "sqlite",
+    "auth"
+  ],
+  "author": "Digital Heroes Candidate",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

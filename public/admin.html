@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | LeadDesk Mini</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/admin" class="brand-logo">
+        <span>LeadDesk</span>
+        <span class="logo-badge">ADMIN</span>
+      </a>
+      <div class="nav-links">
+        <a href="/" target="_blank" class="nav-link">View Public Site</a>
+        <button id="logoutBtn" class="filter-btn" style="background: rgba(244,63,94,0.15); border-color: rgba(244,63,94,0.3); color: #f43f5e;">
+          Logout
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Header -->
+    <header class="admin-header">
+      <div class="admin-title">
+        <h2>Lead Management Dashboard</h2>
+        <p>Overview of client inquiries and status updates.</p>
+      </div>
+    </header>
+
+    <!-- Stats Row -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Submissions</div>
+        <div id="statTotal" class="stat-value">0</div>
+      </div>
+      <div class="stat-card new">
+        <div class="stat-label">New Leads</div>
+        <div id="statNew" class="stat-value">0</div>
+      </div>
+      <div class="stat-card contacted">
+        <div class="stat-label">In Conversation</div>
+        <div id="statContacted" class="stat-value">0</div>
+      </div>
+      <div class="stat-card closed">
+        <div class="stat-label">Closed / Won</div>
+        <div id="statClosed" class="stat-value">0</div>
+      </div>
+    </div>
+
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+      
+      <!-- Search Input -->
+      <div class="search-box">
+        <input type="text" id="searchInput" class="form-input" placeholder="Search leads by name, email, or message...">
+      </div>
+
+      <!-- Filter Pills & Export -->
+      <div class="filter-pills">
+        <button class="filter-btn active" data-status="All">All Leads</button>
+        <button class="filter-btn" data-status="New">New</button>
+        <button class="filter-btn" data-status="Contacted">Contacted</button>
+        <button class="filter-btn" data-status="Closed">Closed</button>
+        <button id="exportCsvBtn" class="btn-export-csv">Export CSV</button>
+      </div>
+
+    </div>
+
+    <!-- Leads Table -->
+    <div class="glass-card" style="padding: 0; overflow: hidden;">
+      <div class="table-responsive">
+        <table class="leads-table">
+          <thead>
+            <tr>
+              <th>Lead / Client</th>
+              <th>Budget Tier</th>
+              <th>Project Details</th>
+              <th>Submitted</th>
+              <th>Current Status</th>
+              <th>Action Toggle</th>
+            </tr>
+          </thead>
+          <tbody id="leadsTableBody">
+            <tr>
+              <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                Loading leads...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Lead Details Modal -->
+  <div id="leadModalBackdrop" class="modal-backdrop">
+    <div class="modal-card">
+      <button id="modalCloseBtn" class="modal-close">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Mandatory Footer Credit -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="mandatory-credit">
+        <span>Built for Digital Heroes Training Task</span> &bull; 
+        <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer">digitalheroesco.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

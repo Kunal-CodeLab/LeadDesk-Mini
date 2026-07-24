@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadDesk Mini | High-Converting E-Commerce Agency</title>
+  <meta name="description" content="Capture and convert high-ticket Shopify & e-commerce clients. Built for Digital Heroes Training Task.">
+  
+  <meta property="og:title" content="LeadDesk Mini - E-Commerce Growth Agency">
+  <meta property="og:description" content="Built for Digital Heroes Internship Qualification Task.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://digitalheroesco.com">
+
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand-logo">
+        <span>LeadDesk</span>
+        <span class="logo-badge">MINI</span>
+      </a>
+      <div class="nav-links">
+        <a href="/#inquire" class="nav-link">Contact</a>
+        <a href="/login" class="btn-nav-primary">Admin Portal</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-tag">Shopify & E-Commerce Development</div>
+      <h1>Accelerate Your <span class="gradient-text">Shopify Store Growth</span></h1>
+      <p>Custom Liquid architecture, performance engineering, and conversion-first UI design. Let's build something great together.</p>
+    </section>
+
+    <!-- Lead Capture Form -->
+    <section id="inquire" style="max-width: 720px; margin: 0 auto;">
+      <div class="glass-card">
+
+        <div id="toastBox" class="toast-box">
+          <strong>Inquiry Received!</strong> Our team will review your project details and respond within 24 hours.
+        </div>
+
+        <form id="leadForm" novalidate>
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="name" class="form-label">Full Name *</label>
+              <input type="text" id="name" name="name" class="form-input" placeholder="e.g. Alex Morgan" required>
+              <div id="nameError" class="error-msg"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="form-label">Business Email *</label>
+              <input type="email" id="email" name="email" class="form-input" placeholder="alex@company.com" required>
+              <div id="emailError" class="error-msg"></div>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="budget" class="form-label">Estimated Project Budget *</label>
+              <select id="budget" name="budget" class="form-select" required>
+                <option value="" disabled selected>Select budget tier...</option>
+                <option value="Under $2,500">Under $2,500</option>
+                <option value="$2,500 - $5,000">$2,500 - $5,000</option>
+                <option value="$5,000 - $10,000">$5,000 - $10,000</option>
+                <option value="$10,000+">$10,000+</option>
+              </select>
+              <div id="budgetError" class="error-msg"></div>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="message" class="form-label">
+                <span>Project Details & Requirements *</span>
+                <span id="charCounter" class="char-counter">0 / 1500</span>
+              </label>
+              <textarea id="message" name="message" class="form-textarea" maxlength="1500" placeholder="Tell us about your store, pain points, or goals..." required></textarea>
+              <div id="messageError" class="error-msg"></div>
+            </div>
+
+            <div class="form-group full-width" style="margin-top: 0.5rem;">
+              <button type="submit" id="submitBtn" class="btn-submit">
+                <span>Submit Inquiry</span>
+              </button>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mandatory Footer Credit -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="mandatory-credit">
+        <span>Built for Digital Heroes Training Task</span> &bull; 
+        <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer">digitalheroesco.com</a>
+      </div>
+      <p style="font-size: 0.8rem; color: var(--text-subtle);">LeadDesk Mini &copy; 2026</p>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

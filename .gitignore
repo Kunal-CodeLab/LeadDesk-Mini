@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# Testing & Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Internal Helper Documentation (Not for GitHub)
+SUBMISSION_GUIDE.md
+LOOM_WALKTHROUGH_SCRIPT.md
+
+# Vercel & Build outputs
+.vercel
+.next/
+out/
+build/
+dist/
+
+# OS Garbage Files
+.DS_Store
+Thumbs.db
+*.tmp
