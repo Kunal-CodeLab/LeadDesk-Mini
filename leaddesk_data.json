@@ -7,6 +7,15 @@
     },
     "leads": [
         {
+            "id": "lead-1784896810196",
+            "name": "Kunal Choudhary",
+            "email": "kjat3495@gmail.com",
+            "budget": "Under $2,500",
+            "message": "I need a few small fixes and improvements on my existing project. Please review the current functionality, fix the minor issues, and ensure everything works smoothly without affecting the existing features.",
+            "status": "New",
+            "created_at": "2026-07-24T14:40:10+02:00"
+        },
+        {
             "id": "lead-1784889799864",
             "name": "Kunal Choudhary",
             "email": "kjat3495@gmail.com",
