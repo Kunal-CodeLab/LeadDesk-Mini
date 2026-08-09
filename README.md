@@ -3,6 +3,47 @@
 
 ---
 
+## Table of Contents
+- [What Was Built](#what-was-built)
+- [Challenges & Problems Faced](#challenges--problems-faced)
+- [How Problems Were Solved](#how-problems-were-solved)
+- [Live Demo & Submission Links](#live-demo--submission-links)
+- [Admin Test Credentials](#admin-test-credentials)
+- [Tech Stack & Architecture](#tech-stack--architecture)
+- [Data Model](#data-model)
+- [Authentication](#authentication)
+- [API Endpoints](#api-endpoints)
+- [Local Setup](#local-setup)
+
+---
+
+## What Was Built
+
+LeadDesk Mini is a full-stack lead capture and management system built for the Digital Heroes Qualification Task. It features a public-facing glassmorphism landing page with interactive lead submission forms, paired with a secure protected Admin Dashboard for real-time lead management, search, and status tracking.
+
+### Key Components:
+- **Public Lead Capture Page**: High-converting responsive landing page with client-side input validation and instant AJAX submission.
+- **Protected Admin Dashboard**: JWT-authenticated admin console to search, filter (`?status=`), and update lead statuses (`New`, `Contacted`, `Closed`).
+- **RESTful API Backend**: Lightweight Node.js/Express service utilizing HTTP-Only Cookie authentication and JSON file persistence (`db.js`).
+
+---
+
+## Challenges & Problems Faced
+
+1. **Serverless JSON Data Persistence on Vercel**: Vercel serverless environments have ephemeral read-only file systems, causing traditional local `fs.writeFile` operations on `db.json` to fail or lose state across function invocations.
+2. **XSS & CSRF Security Risks in Auth Flow**: Storing JWT tokens in `localStorage` exposes tokens to cross-site scripting (XSS) attacks during admin lead management operations.
+3. **Data Integrity & Invalid Payload Submissions**: Processing public lead submissions without dual-layer checks leads to malformed entries and database pollution.
+
+---
+
+## How Problems Were Solved
+
+1. **Vercel Serverless File Handling**: Implemented a fallback database abstraction layer in `db.js` using `/tmp` directory persistence for Vercel execution while supporting local JSON storage for development.
+2. **HTTP-Only Cookie-Based Auth**: Configured JWT tokens to be delivered strictly inside `SameSite=Lax`, `HttpOnly`, and `Secure` cookies (`leaddesk_token`), mitigating XSS token theft.
+3. **Dual-Layer Validation Engine**: Enforced client-side input checks paired with server-side Express middleware validation to sanitize and reject invalid lead payloads before persistence.
+
+---
+
 ## Live Demo & Submission Links
 
 - **Landing Page**: `https://leaddesk-mini.vercel.app` *(or your deployed Vercel URL)*
